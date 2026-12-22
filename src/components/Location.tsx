@@ -6,12 +6,13 @@ import { LogoMark } from "./Tapari";
 import { WhatsAppLink } from "./WhatsAppLink";
 
 export function Location() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const extras = [site.openingHours, site.email].filter(Boolean);
   const social = [
     { label: "Facebook", href: site.facebook },
     { label: "Instagram", href: site.instagram },
   ].filter((link) => link.href);
+  const { latitude, longitude } = site.coordinates;
   const button =
     "btn rounded-full border border-amber text-amber hover:bg-amber hover:text-forest-deep";
 
@@ -32,6 +33,13 @@ export function Location() {
             {link.label}
           </a>
         ))}
+        <iframe
+          title={t.map}
+          src={`https://www.google.com/maps?q=${latitude},${longitude}&z=17&hl=${lang}&output=embed`}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="mx-auto mt-7 block h-72 w-full max-w-4xl rounded-xl border border-amber/60 md:h-96"
+        />
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className={button}>
             {t.directions}

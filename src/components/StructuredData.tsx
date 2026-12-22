@@ -11,6 +11,8 @@ export function StructuredData() {
     telephone: `+${site.whatsapp}`,
     servesCuisine: "Nepali",
     hasMenu: `${siteUrl}/#menu`,
+    hasMap: site.mapsUrl,
+    geo: { "@type": "GeoCoordinates", ...site.coordinates },
     address: {
       "@type": "PostalAddress",
       streetAddress: "Zero",

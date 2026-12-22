@@ -29,11 +29,19 @@ export const photos = {
     alt: "Spoons of ground spices with coriander seed and black pepper",
     position: "50% 35%",
   },
-  // Zoshua Colah
+  // The restaurant's own photo
   chatpat: {
-    src: unsplash("1788618817416-77683bd32819"),
-    alt: "Spiced puffed rice with crunchy sev and coriander in a paper cone",
-    position: "50% 42%",
+    src: "/photos/chatpat.jpg",
+    alt: "Chatpat: spiced puffed rice with noodles, peanuts, onion and coriander",
+  },
+  // The restaurant's own photos
+  restaurantTable: {
+    src: "/photos/restaurant-2.jpg",
+    alt: "A table by the window at Local Khaja Ghar in the evening",
+  },
+  restaurantSeats: {
+    src: "/photos/restaurant-1.jpg",
+    alt: "Wooden tables and cushioned seats at Local Khaja Ghar",
   },
   // Kabita Darlami
   steamMomo: {

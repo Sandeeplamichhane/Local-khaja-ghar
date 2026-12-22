@@ -4,9 +4,9 @@ export const site = {
   /** Country code first, digits only. */
   whatsapp: "9779816197756",
   whatsappDisplay: "+977 981-6197756",
-  /** Replace with the restaurant's own Google Maps link when you have it. */
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Zero%2C%20Pokhara%2C%20Nepal",
+  /** Google Plus Code 7MW56X7C+JF. */
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=7MW56X7C%2BJF",
+  coordinates: { latitude: 28.21406, longitude: 83.97119 },
 
   /** These stay hidden on the website until they are filled in. */
   email: "",

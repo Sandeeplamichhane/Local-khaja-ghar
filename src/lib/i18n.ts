@@ -52,6 +52,7 @@ const en = {
   openAgain: "Open WhatsApp again",
   sent: "Sent, start a new order",
   directions: "Directions",
+  map: "Map to Local Khaja Ghar",
   whatsapp: "WhatsApp",
   message: {
     one: (dish: string) => `Hello Local Khaja Ghar!\n\nI want to order ${dish}.`,
@@ -118,6 +119,7 @@ const ne: Words = {
   openAgain: "फेरि व्हाट्सएप खोल्नुहोस्",
   sent: "पठाएँ, नयाँ अर्डर गर्छु",
   directions: "बाटो हेर्नुहोस्",
+  map: "लोकल खाजा घरको नक्सा",
   whatsapp: "व्हाट्सएप",
   message: {
     one: (dish) => `नमस्ते लोकल खाजा घर!\n\nम ${dish} अर्डर गर्न चाहन्छु।`,
