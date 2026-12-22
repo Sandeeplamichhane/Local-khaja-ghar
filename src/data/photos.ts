@@ -34,11 +34,6 @@ export const photos = {
     src: "/photos/chatpat.jpg",
     alt: "Chatpat: spiced puffed rice with noodles, peanuts, onion and coriander",
   },
-  // The restaurant's own photos
-  restaurantTable: {
-    src: "/photos/restaurant-2.jpg",
-    alt: "A table by the window at Local Khaja Ghar in the evening",
-  },
   restaurantSeats: {
     src: "/photos/restaurant-1.jpg",
     alt: "Wooden tables and cushioned seats at Local Khaja Ghar",
