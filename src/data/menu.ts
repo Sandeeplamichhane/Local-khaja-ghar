@@ -18,13 +18,13 @@ import { photos } from "./photos";
  */
 
 export const categories: Category[] = [
-  { id: "khaaja", name: "Khaaja" },
-  { id: "snacks", name: "Snacks" },
-  { id: "fusion", name: "Fusion" },
-  { id: "momo", name: "Momo" },
-  { id: "fast-food", name: "Fast food" },
-  { id: "meals", name: "Meals" },
-  { id: "beverages", name: "Beverages" },
+  { id: "khaaja", name: "Khaaja", nameNe: "खाजा" },
+  { id: "snacks", name: "Snacks", nameNe: "स्न्याक्स" },
+  { id: "fusion", name: "Fusion", nameNe: "फ्युजन" },
+  { id: "momo", name: "Momo", nameNe: "मोमो" },
+  { id: "fast-food", name: "Fast food", nameNe: "फास्ट फुड" },
+  { id: "meals", name: "Meals", nameNe: "खाना" },
+  { id: "beverages", name: "Beverages", nameNe: "पेय पदार्थ" },
 ];
 
 export const menu: MenuItem[] = [
@@ -32,8 +32,10 @@ export const menu: MenuItem[] = [
   {
     id: "khaja-set",
     name: "Khaja Set",
+    nameNe: "खाजा सेट",
     category: "khaaja",
     description: "A full Nepali snack plate.",
+    descriptionNe: "एकै थालमा नेपाली खाजा।",
     photo: photos.khajaSet,
     price: null,
     available: true,
@@ -42,8 +44,10 @@ export const menu: MenuItem[] = [
   {
     id: "khutta",
     name: "Khutta",
+    nameNe: "खुट्टा",
     category: "khaaja",
     description: "Trotters, the Nepali way.",
+    descriptionNe: "नेपाली शैलीको खुट्टा।",
     photo: photos.spices,
     price: null,
     available: true,
@@ -52,6 +56,7 @@ export const menu: MenuItem[] = [
   {
     id: "sphepali",
     name: "Sphepali",
+    nameNe: "स्फेपाली",
     category: "khaaja",
     photo: photos.spiceSpoons,
     price: null,
@@ -63,8 +68,10 @@ export const menu: MenuItem[] = [
   {
     id: "chatpat",
     name: "Chatpat",
+    nameNe: "चटपट",
     category: "snacks",
     description: "Tangy, spicy and crunchy.",
+    descriptionNe: "अमिलो, पिरो र कुरकुरे।",
     photo: photos.chatpat,
     price: null,
     available: true,
@@ -76,6 +83,7 @@ export const menu: MenuItem[] = [
     // Hidden until the owner confirms exactly what this product is.
     id: "khukhuri-fusion",
     name: "Khukhuri Fusion",
+    nameNe: "खुकुरी फ्युजन",
     category: "fusion",
     price: null,
     available: true,
@@ -86,8 +94,10 @@ export const menu: MenuItem[] = [
   {
     id: "steam-momo",
     name: "Steam Momo",
+    nameNe: "स्टिम मोमो",
     category: "momo",
     description: "Soft steamed dumplings.",
+    descriptionNe: "बाफमा पाकेको नरम मोमो।",
     photo: photos.steamMomo,
     price: null,
     available: true,
@@ -96,8 +106,10 @@ export const menu: MenuItem[] = [
   {
     id: "fried-momo",
     name: "Fried Momo",
+    nameNe: "फ्राइड मोमो",
     category: "momo",
     description: "Golden and crisp outside.",
+    descriptionNe: "बाहिर सुनौलो र कुरकुरे।",
     photo: photos.friedMomo,
     price: null,
     available: true,
@@ -106,8 +118,10 @@ export const menu: MenuItem[] = [
   {
     id: "chilli-momo",
     name: "Chilli Momo",
+    nameNe: "चिल्ली मोमो",
     category: "momo",
     description: "Tossed in hot chilli sauce.",
+    descriptionNe: "पिरो चिल्ली ससमा।",
     photo: photos.chilliMomo,
     price: null,
     available: true,
@@ -118,8 +132,10 @@ export const menu: MenuItem[] = [
   {
     id: "chowmein",
     name: "Chowmein",
+    nameNe: "चाउमिन",
     category: "fast-food",
     description: "Stir-fried noodles, hot from the pan.",
+    descriptionNe: "तातो भुटेको चाउमिन।",
     photo: photos.chowmein,
     price: null,
     available: true,
@@ -128,8 +144,10 @@ export const menu: MenuItem[] = [
   {
     id: "fried-rice",
     name: "Fried Rice",
+    nameNe: "फ्राइड राइस",
     category: "fast-food",
     description: "Rice tossed over high heat.",
+    descriptionNe: "चर्को आँचमा भुटेको भात।",
     photo: photos.friedRice,
     price: null,
     available: true,
@@ -140,8 +158,10 @@ export const menu: MenuItem[] = [
   {
     id: "dal-bhat",
     name: "Dal Bhat",
+    nameNe: "दाल भात",
     category: "meals",
     description: "Rice and lentils, Nepal's everyday meal.",
+    descriptionNe: "हरेक दिनको नेपाली खाना।",
     photo: photos.dalBhat,
     price: null,
     available: true,
@@ -152,8 +172,10 @@ export const menu: MenuItem[] = [
   {
     id: "tea",
     name: "Tea",
+    nameNe: "चिया",
     category: "beverages",
     description: "Served hot.",
+    descriptionNe: "तातो।",
     photo: photos.tea,
     price: null,
     available: true,
@@ -162,8 +184,10 @@ export const menu: MenuItem[] = [
   {
     id: "coffee",
     name: "Coffee",
+    nameNe: "कफी",
     category: "beverages",
     description: "Served hot.",
+    descriptionNe: "तातो।",
     photo: photos.coffee,
     price: null,
     available: true,
@@ -172,8 +196,10 @@ export const menu: MenuItem[] = [
   {
     id: "soft-drinks",
     name: "Soft Drinks",
+    nameNe: "कोल्ड ड्रिङ्क्स",
     category: "beverages",
     description: "Served cold.",
+    descriptionNe: "चिसो।",
     photo: photos.softDrink,
     price: null,
     available: true,

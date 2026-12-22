@@ -4,7 +4,6 @@ export const site = {
   /** Country code first, digits only. */
   whatsapp: "9779816197756",
   whatsappDisplay: "+977 981-6197756",
-  address: "Zero, Pokhara, Nepal",
   /** Replace with the restaurant's own Google Maps link when you have it. */
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Zero%2C%20Pokhara%2C%20Nepal",
@@ -17,10 +16,10 @@ export const site = {
 };
 
 export const navLinks = [
-  { href: "/#menu", label: "Menu" },
-  { href: "/#gallery", label: "Gallery" },
-  { href: "/#location", label: "Location" },
-];
+  { href: "/#menu", word: "menu" },
+  { href: "/#gallery", word: "gallery" },
+  { href: "/#location", word: "location" },
+] as const;
 
 /**
  * The website's address. Set NEXT_PUBLIC_SITE_URL once a domain is chosen,

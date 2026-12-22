@@ -1,44 +1,41 @@
-import type { Offer } from "@/types/menu";
+"use client";
+
+import { useLang } from "@/lib/i18n";
 import { cn, offerItemId } from "@/lib/utils";
+import type { Offer } from "@/types/menu";
 import { FoodImage } from "./FoodImage";
 import { OrderControl } from "./OrderControl";
 
-const formatDay = (day: string) =>
-  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "UTC" }).format(
-    new Date(`${day}T00:00:00Z`),
-  );
-
 /** Hidden until the owner posts an offer. */
 export function Offers({ offers }: { offers: Offer[] }) {
+  const { t } = useLang();
   if (offers.length === 0) return null;
   return (
-    <section aria-label="Offers" className="bg-forest text-cream">
-      <ul className="shell no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto py-5 md:py-8">
+    <section aria-label={t.offers} className="pb-6 md:pb-12">
+      <ul className="shell no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto">
         {offers.map((offer) => (
           <li
             key={offer.id}
             className={cn(
-              "flex shrink-0 snap-center gap-4 md:gap-7",
-              offers.length > 1 ? "w-[88%] md:w-[calc(50%-0.5rem)]" : "w-full",
+              "relative flex shrink-0 snap-center items-center gap-4 rounded-xl border border-amber/60 bg-forest p-4 md:gap-9 md:p-6",
+              offers.length > 1 ? "w-[90%] md:w-[calc(50%-0.5rem)]" : "w-full md:mx-auto md:max-w-3xl",
             )}
           >
             {offer.photo && (
               <FoodImage
                 photo={{ src: offer.photo, alt: offer.title }}
-                sizes="(min-width: 768px) 13rem, 8rem"
-                className="size-32 shrink-0 rounded-md md:size-52"
+                sizes="(min-width: 768px) 15rem, 8rem"
+                className="arch mount aspect-[4/5] w-28 shrink-0 md:w-52"
               />
             )}
-            <div className="flex min-w-0 flex-col items-start justify-center">
+            <div className="min-w-0">
               <h2 className="text-2xl leading-tight break-words md:text-4xl">{offer.title}</h2>
               {offer.details && (
-                <p className="mt-1.5 break-words whitespace-pre-line md:text-lg">{offer.details}</p>
+                <p className="mt-1 break-words whitespace-pre-line text-cream/85 md:text-lg">{offer.details}</p>
               )}
-              {offer.until && (
-                <p className="mt-1 text-sm font-bold text-amber">Until {formatDay(offer.until)}</p>
-              )}
+              {offer.until && <p className="mt-1 text-amber">{t.until(offer.until)}</p>}
               <div className="mt-3">
-                <OrderControl item={{ id: offerItemId(offer), name: offer.title, available: true }} />
+                <OrderControl id={offerItemId(offer)} name={offer.title} />
               </div>
             </div>
           </li>

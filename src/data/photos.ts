@@ -45,7 +45,7 @@ export const photos = {
   friedMomo: {
     src: unsplash("1687068283776-fd69669beab8"),
     alt: "Browned, crisp momo with chilli sauces",
-    position: "50% 78%",
+    position: "100% 80%",
   },
   // Takashi Yamada
   chilliMomo: {

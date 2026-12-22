@@ -8,15 +8,20 @@ export interface Photo {
 export interface Category {
   id: string;
   name: string;
+  /** The name in Nepali. */
+  nameNe?: string;
 }
 
 export interface MenuItem {
   /** Unique, lowercase, no spaces. Do not change it once the site is live. */
   id: string;
   name: string;
+  /** The name in Nepali. */
+  nameNe?: string;
   /** Must match an id in `categories`. */
   category: string;
   description?: string;
+  descriptionNe?: string;
   photo?: Photo;
   /** Price in NPR. Use null until the price is decided. */
   price: number | null;

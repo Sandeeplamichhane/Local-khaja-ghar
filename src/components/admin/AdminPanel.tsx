@@ -63,7 +63,7 @@ export function AdminPanel({
 }) {
   const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("offers");
   return (
-    <>
+    <div className="min-h-dvh bg-paper text-charcoal">
       <header className="sticky top-0 z-20 bg-forest text-cream">
         <div className="mx-auto flex h-14 max-w-2xl items-center justify-between px-5">
           <h1 className="text-2xl">Admin</h1>
@@ -106,7 +106,7 @@ export function AdminPanel({
         )}
         {tab === "gallery" && <GalleryTab gallery={gallery} />}
       </main>
-    </>
+    </div>
   );
 }
 

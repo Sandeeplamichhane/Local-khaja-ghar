@@ -1,11 +1,7 @@
-import type { MenuItem, Offer } from "@/types/menu";
+import type { Category, MenuItem, Offer } from "@/types/menu";
 
 export function cn(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(" ");
-}
-
-export function formatPrice(amount: number) {
-  return `NPR ${amount.toLocaleString("en-IN")}`;
 }
 
 export type PricedItem = MenuItem & { price: number };
@@ -19,9 +15,11 @@ export function isOrderable(item: MenuItem) {
   return item.status === "published" && item.available;
 }
 
-export function matchesSearch(item: MenuItem, category: string, query: string) {
+export function matchesSearch(item: MenuItem, category: Category, query: string) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const text = `${item.name} ${item.description ?? ""} ${category}`.toLowerCase();
+  const text = [item.name, item.nameNe, item.description, item.descriptionNe, category.name, category.nameNe]
+    .join(" ")
+    .toLowerCase();
   return words.every((word) => text.includes(word));
 }
 

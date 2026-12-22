@@ -32,12 +32,17 @@ The list of dishes is in `src/data/menu.ts`. Prices, stock and photos saved in
 | --- | --- |
 | Set a price | `price: null` to `price: 150` |
 | Mark as sold out | `available: false` |
+| Set the Nepali name | `nameNe: "चटपट"` |
 | Hide a dish | `status: "draft"` |
 | Add a dish | Copy a block; change `id`, `name` and `category` |
 | Remove a dish | Delete its block |
 
 A dish with no price can still be ordered: the WhatsApp message asks for the
 price. Do not add alcohol or tobacco: everything in this file can be ordered.
+
+## Languages
+
+All English and Nepali wording is in `src/lib/i18n.ts`.
 
 ## Change photos
 

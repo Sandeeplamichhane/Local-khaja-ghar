@@ -3,11 +3,13 @@
 import { Search, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { categories } from "@/data/menu";
+import { useLang } from "@/lib/i18n";
 import { cn, matchesSearch } from "@/lib/utils";
 import { MenuCard } from "./MenuCard";
 import { useMenu } from "./MenuProvider";
 
 export function MenuSection() {
+  const { t, nameOf } = useLang();
   const menu = useMenu();
   const [selected, setSelected] = useState("");
   const [query, setQuery] = useState("");
@@ -19,104 +21,113 @@ export function MenuSection() {
     .map((category) => ({
       category,
       items: menu.filter(
-        (item) => item.category === category.id && matchesSearch(item, category.name, query),
+        (item) => item.category === category.id && matchesSearch(item, category, query),
       ),
     }))
     .filter((group) => group.items.length > 0);
   const found = groups.reduce((sum, group) => sum + group.items.length, 0);
 
-  function showFromTop() {
+  function choose(id: string, button: HTMLButtonElement) {
+    setSelected(id);
+    setQuery("");
+    const strip = button.parentElement;
+    strip?.scrollTo({ left: button.offsetLeft - (strip.clientWidth - button.clientWidth) / 2 });
+    // Only move the page when the start of the list is hidden.
     const section = sectionRef.current;
     if (section && section.getBoundingClientRect().top < 0) section.scrollIntoView();
   }
 
   return (
-    <section ref={sectionRef} id="menu" aria-label="Menu" className="scroll-mt-14">
-      <div className="shell pt-4">
-          <div className="relative md:max-w-md">
-            <Search size={18} aria-hidden className="absolute top-1/2 left-3.5 -translate-y-1/2 text-ash" />
-            <input
-              type="text"
-              inputMode="search"
-              enterKeyHint="search"
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setSelected("");
-                showFromTop();
-              }}
-              placeholder="Search for a dish"
-              aria-label="Search the menu"
-              className="h-11 w-full rounded-md border border-line bg-white pr-11 pl-10 text-base placeholder:text-ash"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                aria-label="Clear search"
-                className="absolute top-0 right-0 grid size-11 place-items-center text-ash"
-              >
-                <X size={18} />
-              </button>
-            )}
-          </div>
-      </div>
-      <div className="sticky top-14 z-20 border-b border-line bg-paper">
-        <div className="shell py-1.5">
-          <div role="group" aria-label="Menu categories" className="no-scrollbar -mx-5 flex gap-1 overflow-x-auto px-5 py-1 md:mx-0 md:px-1">
-            {[{ id: "", name: "All" }, ...visible].map((category) => (
-              <button
-                key={category.id}
-                type="button"
-                aria-pressed={selected === category.id}
-                onClick={(event) => {
-                  setSelected(category.id);
-                  setQuery("");
-                  // Only move the page when the start of the list is hidden.
-                  const button = event.currentTarget;
-                  button.parentElement?.scrollTo({
-                    left: button.offsetLeft - button.parentElement.clientWidth / 2,
-                  });
-                  showFromTop();
-                }}
-                className={cn(
-                  "min-h-11 shrink-0 rounded-md px-3.5 font-bold transition-colors",
-                  selected === category.id ? "bg-forest text-white" : "text-forest hover:bg-forest/10",
-                )}
-              >
-                {category.name}
-              </button>
-            ))}
-          </div>
+    <section ref={sectionRef} id="menu" aria-label={t.menu} className="scroll-mt-14">
+      <div className="sticky top-14 z-25 bg-forest-deep">
+        <div
+          role="group"
+          aria-label={t.categories}
+          className="shell no-scrollbar relative flex gap-6 overflow-x-auto border-b border-amber/25 md:justify-center md:gap-10"
+        >
+          {[{ id: "", name: t.all }, ...visible].map((category) => (
+            <button
+              key={category.id}
+              type="button"
+              aria-pressed={selected === category.id}
+              onClick={(event) => choose(category.id, event.currentTarget)}
+              className={cn(
+                "name min-h-13 shrink-0 border-b-2 font-display text-lg transition-colors md:text-xl",
+                selected === category.id
+                  ? "border-amber text-amber"
+                  : "border-transparent text-cream/80 hover:text-cream",
+              )}
+            >
+              {nameOf(category)}
+            </button>
+          ))}
         </div>
       </div>
 
-      <div className="shell min-h-[60svh] pt-4 pb-10 md:pt-9 md:pb-20">
+      <div className="shell min-h-[60svh] pb-16 md:pb-28">
+        <div className="relative mx-auto mt-6 max-w-md">
+          <Search size={18} aria-hidden className="absolute top-1/2 left-4 -translate-y-1/2 text-amber" />
+          <input
+            type="text"
+            inputMode="search"
+            enterKeyHint="search"
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setSelected("");
+            }}
+            placeholder={t.search}
+            aria-label={t.search}
+            className="h-12 w-full rounded-full border border-amber/45 bg-transparent pr-12 pl-11 text-base placeholder:text-cream/70"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              aria-label={t.clearSearch}
+              className="absolute top-0.5 right-1 grid size-11 place-items-center"
+            >
+              <X size={18} />
+            </button>
+          )}
+        </div>
+
         <p className="sr-only" role="status">
-          {found} {found === 1 ? "dish" : "dishes"} shown
+          {t.shown(found)}
         </p>
         {found === 0 ? (
-          <div className="py-10 text-center">
-            <p className="font-display text-2xl text-forest">No dish matches your search</p>
-            <button type="button" className="btn btn-ember mt-5" onClick={() => setQuery("")}>
-              Show the full menu
+          <div className="py-14 text-center">
+            <p className="font-display text-2xl">{t.noMatch}</p>
+            <button type="button" className="btn btn-ember mt-6 rounded-full" onClick={() => setQuery("")}>
+              {t.fullMenu}
             </button>
           </div>
         ) : (
-          <div className={cn("space-y-7", groups.length > 1 ? "md:columns-2 md:gap-14 md:space-y-10" : "md:space-y-0")}>
-            {groups.map(({ category, items }) => (
-              <section key={category.id} aria-labelledby={`heading-${category.id}`} className="break-inside-avoid">
-                <h2 id={`heading-${category.id}`} className="text-[1.75rem] leading-tight text-forest md:text-4xl">
-                  {category.name}
-                </h2>
-                <ul className={cn(groups.length === 1 && "md:grid md:grid-cols-2 md:gap-x-14")}>
-                  {items.map((item) => (
-                    <MenuCard key={item.id} item={item} />
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
+          groups.map(({ category, items }) => (
+            <section key={category.id} aria-labelledby={`heading-${category.id}`} className="pt-10 md:pt-20">
+              <h2
+                id={`heading-${category.id}`}
+                className="flex items-center gap-4 text-4xl text-amber before:h-px before:flex-1 before:bg-amber/35 after:h-px after:flex-1 after:bg-amber/35 md:text-6xl"
+              >
+                {nameOf(category)}
+              </h2>
+              <ul
+                className={cn(
+                  "mt-7 grid grid-cols-2 gap-x-4 gap-y-9 md:mt-12 md:gap-x-10 md:gap-y-14",
+                  items.length === 2 ? "md:mx-auto md:max-w-3xl" : "md:grid-cols-3",
+                )}
+              >
+                {items.map((item, index) => (
+                  <MenuCard
+                    key={item.id}
+                    item={item}
+                    wide={index === 0 && items.length % 2 === 1}
+                    alone={items.length === 1}
+                  />
+                ))}
+              </ul>
+            </section>
+          ))
         )}
       </div>
     </section>

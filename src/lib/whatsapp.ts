@@ -1,5 +1,6 @@
 import { site } from "@/data/site";
-import { formatPrice, orderTotal, type CartLine } from "./utils";
+import type { useLang } from "./i18n";
+import { orderTotal, type CartLine } from "./utils";
 
 export interface Customer {
   name: string;
@@ -7,34 +8,49 @@ export interface Customer {
   instructions: string;
 }
 
-export type CustomerErrors = Partial<Record<keyof Customer, string>>;
+export type CustomerErrors = { name?: boolean; phone?: boolean };
 
 export function whatsappUrl(message: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
-export const generalOrderUrl = whatsappUrl(
-  `Hello ${site.name}!\n\nI would like to place an order.`,
-);
+/**
+ * On a phone this opens the WhatsApp app straight from the page, which keeps
+ * the written message. On a computer it opens a new tab.
+ */
+export function openWhatsApp(url: string) {
+  if (window.matchMedia("(pointer: coarse)").matches) {
+    window.location.href = url;
+    return;
+  }
+  const tab = window.open(url, "_blank");
+  if (tab) tab.opener = null;
+  else window.location.href = url;
+}
 
-export function orderMessage(lines: CartLine[], customer: Customer) {
+export function orderMessage(
+  lines: CartLine[],
+  customer: Customer,
+  { t, nameOf }: Pick<ReturnType<typeof useLang>, "t" | "nameOf">,
+) {
   const total = orderTotal(lines);
   const instructions = customer.instructions.trim();
+  const m = t.message;
   return [
-    `Hello ${site.name}!`,
+    m.hello,
     "",
-    "I would like to place an order.",
+    m.intro,
     "",
-    `Customer name: ${customer.name.trim()}`,
-    `Contact: ${customer.phone.trim()}`,
+    `${m.name}: ${customer.name.trim()}`,
+    `${m.phone}: ${customer.phone.trim()}`,
     "",
-    "Items:",
-    ...lines.map((l) => `${l.item.name} x ${l.quantity}`),
+    `${m.items}:`,
+    ...lines.map((l) => `${nameOf(l.item)} x ${l.quantity}`),
     "",
-    total === null ? "Total: please tell me the price" : `Total: ${formatPrice(total)}`,
-    ...(instructions ? ["", "Additional instructions:", instructions] : []),
+    total === null ? m.askTotal : `${m.total}: ${t.price(total)}`,
+    ...(instructions ? ["", `${m.instructions}:`, instructions] : []),
     "",
-    "Please confirm my order.",
+    m.confirm,
   ].join("\n");
 }
 
@@ -48,10 +64,8 @@ export function isValidPhone(input: string) {
 }
 
 export function validateCustomer(customer: Customer): CustomerErrors {
-  const errors: CustomerErrors = {};
-  if (customer.name.trim().length < 2) errors.name = "Enter your name.";
-  if (!isValidPhone(customer.phone)) {
-    errors.phone = "Enter a 10-digit mobile number, like 98XXXXXXXX.";
-  }
-  return errors;
+  return {
+    name: customer.name.trim().length < 2,
+    phone: !isValidPhone(customer.phone),
+  };
 }
