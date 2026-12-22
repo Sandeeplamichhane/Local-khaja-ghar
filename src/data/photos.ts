@@ -34,10 +34,6 @@ export const photos = {
     src: "/photos/chatpat-plate.jpg",
     alt: "Chatpat: spiced puffed rice with noodles, peanuts, onion and coriander",
   },
-  restaurantSeats: {
-    src: "/photos/window-table.jpg",
-    alt: "Wooden tables and cushioned seats at Local Khaja Ghar",
-  },
   // Kabita Darlami
   steamMomo: {
     src: unsplash("1694923450868-b432a8ee52aa"),

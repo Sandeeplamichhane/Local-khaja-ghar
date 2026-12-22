@@ -5,15 +5,13 @@ import { useLang } from "@/lib/i18n";
 import type { GalleryPhoto } from "@/types/menu";
 import { FoodImage } from "./FoodImage";
 
-/** The restaurant itself is always shown. */
-const place = [photos.restaurantSeats];
 const starters = [photos.galleryTable, photos.galleryTea, photos.galleryFolded, photos.galleryStreet];
 
 /** The owner's photos come first; starter photos only fill the empty places. */
 export function Gallery({ own }: { own: GalleryPhoto[] }) {
   const { t } = useLang();
   const mine = own.map(({ photo }) => ({ src: photo, alt: "Local Khaja Ghar" }));
-  const shots = [...place, ...mine, ...starters.slice(0, Math.max(0, 4 - mine.length))];
+  const shots = [...mine, ...starters.slice(0, Math.max(0, 4 - mine.length))];
 
   return (
     <section id="gallery" aria-label={t.gallery} className="pb-16 md:pb-28">
