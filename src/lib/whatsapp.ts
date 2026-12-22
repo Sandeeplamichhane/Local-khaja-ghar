@@ -1,6 +1,5 @@
 import { site } from "@/data/site";
-import type { CartLine } from "./cart";
-import { formatPrice } from "./utils";
+import { formatPrice, orderTotal, type CartLine } from "./utils";
 
 export interface Customer {
   name: string;
@@ -18,12 +17,8 @@ export const generalOrderUrl = whatsappUrl(
   `Hello ${site.name}!\n\nI would like to place an order.`,
 );
 
-export function priceEnquiryUrl(dish: string) {
-  return whatsappUrl(`Hello ${site.name}!\n\nWhat is the price of ${dish}?`);
-}
-
 export function orderMessage(lines: CartLine[], customer: Customer) {
-  const total = lines.reduce((sum, l) => sum + l.item.price * l.quantity, 0);
+  const total = orderTotal(lines);
   const instructions = customer.instructions.trim();
   return [
     `Hello ${site.name}!`,
@@ -36,15 +31,11 @@ export function orderMessage(lines: CartLine[], customer: Customer) {
     "Items:",
     ...lines.map((l) => `${l.item.name} x ${l.quantity}`),
     "",
-    `Total: ${formatPrice(total)}`,
+    total === null ? "Total: please tell me the price" : `Total: ${formatPrice(total)}`,
     ...(instructions ? ["", "Additional instructions:", instructions] : []),
     "",
     "Please confirm my order.",
   ].join("\n");
-}
-
-export function offerUrl(offer: string) {
-  return whatsappUrl(`Hello ${site.name}!\n\nI would like this offer: ${offer}`);
 }
 
 /** Accepts Nepali mobiles (with or without +977) and foreign numbers with +. */

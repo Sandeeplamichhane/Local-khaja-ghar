@@ -31,10 +31,9 @@ export function MenuSection() {
   }
 
   return (
-    <section ref={sectionRef} id="menu" aria-label="Menu" className="scroll-mt-16">
-      <div className="sticky top-16 z-20 border-b border-line bg-paper">
-        <div className="shell flex flex-col gap-1.5 py-2.5 md:flex-row-reverse md:items-center md:justify-between md:gap-6">
-          <div className="relative md:w-72">
+    <section ref={sectionRef} id="menu" aria-label="Menu" className="scroll-mt-14">
+      <div className="shell pt-4">
+          <div className="relative md:max-w-md">
             <Search size={18} aria-hidden className="absolute top-1/2 left-3.5 -translate-y-1/2 text-ash" />
             <input
               type="text"
@@ -61,6 +60,9 @@ export function MenuSection() {
               </button>
             )}
           </div>
+      </div>
+      <div className="sticky top-14 z-20 border-b border-line bg-paper">
+        <div className="shell py-1.5">
           <div role="group" aria-label="Menu categories" className="no-scrollbar -mx-5 flex gap-1 overflow-x-auto px-5 py-1 md:mx-0 md:px-1">
             {[{ id: "", name: "All" }, ...visible].map((category) => (
               <button
@@ -89,7 +91,7 @@ export function MenuSection() {
         </div>
       </div>
 
-      <div className="shell min-h-[60svh] pt-5 pb-12 md:pt-9 md:pb-20">
+      <div className="shell min-h-[60svh] pt-4 pb-10 md:pt-9 md:pb-20">
         <p className="sr-only" role="status">
           {found} {found === 1 ? "dish" : "dishes"} shown
         </p>

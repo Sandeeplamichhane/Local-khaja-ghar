@@ -1,17 +1,12 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { useMenu } from "@/components/MenuProvider";
-import { isOrderable, type PricedItem } from "./utils";
+import { isOrderable, orderTotal, type CartLine } from "./utils";
 
 /**
  * The cart stores only dish ids and quantities. Names and prices are always
  * read from the menu, so an old cart can never carry an old price.
  */
 type Quantities = Record<string, number>;
-
-export interface CartLine {
-  item: PricedItem;
-  quantity: number;
-}
 
 const STORAGE_KEY = "local-khaja-ghar-cart";
 export const MAX_QUANTITY = 50;
@@ -92,7 +87,7 @@ export function useCart() {
     return {
       lines,
       count: lines.reduce((sum, line) => sum + line.quantity, 0),
-      total: lines.reduce((sum, line) => sum + line.quantity * line.item.price, 0),
+      total: orderTotal(lines),
     };
   }, [menu, stored]);
 }

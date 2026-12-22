@@ -1,42 +1,21 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useState } from "react";
 import { CartDrawer } from "./CartDrawer";
-import { CheckoutModal } from "./CheckoutModal";
 
-type Panel = "cart" | "checkout" | null;
+const OrderContext = createContext<() => void>(() => {});
 
-interface OrderPanels {
-  openCart: () => void;
-  openCheckout: () => void;
-}
-
-const OrderContext = createContext<OrderPanels | null>(null);
-
-export function useOrderPanels() {
-  const value = useContext(OrderContext);
-  if (!value) throw new Error("useOrderPanels must be used inside OrderProvider");
-  return value;
-}
+/** Opens the customer's order. */
+export const useOpenOrder = () => useContext(OrderContext);
 
 export function OrderProvider({ children }: { children: React.ReactNode }) {
-  const [panel, setPanel] = useState<Panel>(null);
-  const value = useMemo(
-    () => ({
-      openCart: () => setPanel("cart"),
-      openCheckout: () => setPanel("checkout"),
-    }),
-    [],
-  );
-  // Closing one panel must not close the other when moving between them.
-  const closeCart = useCallback(() => setPanel((p) => (p === "cart" ? null : p)), []);
-  const closeCheckout = useCallback(() => setPanel((p) => (p === "checkout" ? null : p)), []);
-
+  const [open, setOpen] = useState(false);
+  const show = useCallback(() => setOpen(true), []);
+  const hide = useCallback(() => setOpen(false), []);
   return (
-    <OrderContext value={value}>
+    <OrderContext value={show}>
       {children}
-      <CartDrawer open={panel === "cart"} onClose={closeCart} />
-      <CheckoutModal open={panel === "checkout"} onClose={closeCheckout} />
+      <CartDrawer open={open} onClose={hide} />
     </OrderContext>
   );
 }

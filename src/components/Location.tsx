@@ -1,58 +1,43 @@
 import { MapPin, MessageCircle } from "lucide-react";
 import { site } from "@/data/site";
 import { generalOrderUrl } from "@/lib/whatsapp";
-import { Tapari } from "./Tapari";
 
 export function Location() {
-  const extras = [
-    { label: "Opening hours", value: site.openingHours },
-    { label: "Email", value: site.email, href: `mailto:${site.email}` },
-  ].filter((row) => row.value);
+  const extras = [site.openingHours, site.email].filter(Boolean);
+  const social = [
+    { label: "Facebook", href: site.facebook },
+    { label: "Instagram", href: site.instagram },
+  ].filter((link) => link.href);
 
   return (
-    <section
-      id="location"
-      aria-labelledby="location-heading"
-      className="relative isolate overflow-hidden bg-forest py-11 text-cream md:py-20"
-    >
-      <Tapari className="turn absolute -right-52 -bottom-64 -z-10 w-[36rem] text-amber/25 md:-top-24 md:-right-40 md:bottom-auto md:w-[54rem]" />
-      <div className="shell">
-        <h2 id="location-heading" className="text-4xl leading-tight md:text-6xl">
-          Zero, Pokhara
-        </h2>
-        <dl className="mt-5 grid max-w-3xl gap-4 text-lg md:mt-8 md:grid-cols-2">
-          <div>
-            <dt className="text-cream/70">Location</dt>
-            <dd className="mt-1 font-semibold">{site.address}</dd>
-          </div>
-          <div>
-            <dt className="text-cream/70">WhatsApp</dt>
-            <dd className="mt-1 font-semibold tabular-nums">
-              <a href={generalOrderUrl} target="_blank" rel="noopener noreferrer" className="hover:text-amber">
-                {site.whatsappDisplay}
-              </a>
-            </dd>
-          </div>
-          {extras.map((row) => (
-            <div key={row.label}>
-              <dt className="text-cream/70">{row.label}</dt>
-              <dd className="mt-1 font-semibold whitespace-pre-line">
-                {row.href ? <a href={row.href}>{row.value}</a> : row.value}
-              </dd>
-            </div>
+    <footer id="location" className="bg-forest py-9 text-cream md:py-14">
+      <div className="shell md:flex md:items-end md:justify-between">
+        <div>
+          <h2 className="text-[1.75rem] leading-tight md:text-4xl">{site.name}</h2>
+          <p className="mt-1.5 text-lg">{site.address}</p>
+          <p className="text-lg tabular-nums">{site.whatsappDisplay}</p>
+          {extras.map((line) => (
+            <p key={line} className="whitespace-pre-line">
+              {line}
+            </p>
           ))}
-        </dl>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ember">
-            <MapPin size={20} aria-hidden />
-            Get directions
+          {social.map((link) => (
+            <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="mr-5 inline-block py-2 underline underline-offset-4">
+              {link.label}
+            </a>
+          ))}
+        </div>
+        <div className="mt-5 grid grid-cols-2 gap-2.5 md:mt-0 md:flex">
+          <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-glass px-3!">
+            <MapPin size={19} aria-hidden />
+            Directions
           </a>
-          <a href={generalOrderUrl} target="_blank" rel="noopener noreferrer" className="btn btn-glass">
-            <MessageCircle size={20} aria-hidden />
-            Message us
+          <a href={generalOrderUrl} target="_blank" rel="noopener noreferrer" className="btn btn-glass px-3!">
+            <MessageCircle size={19} aria-hidden />
+            WhatsApp
           </a>
         </div>
       </div>
-    </section>
+    </footer>
   );
 }

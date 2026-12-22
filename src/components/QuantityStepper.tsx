@@ -14,7 +14,7 @@ export function QuantityStepper({ id, name, quantity }: { id: string; name: stri
       >
         {quantity === 1 ? <Trash2 size={16} /> : <Minus size={16} />}
       </button>
-      <span className="min-w-7 text-center font-bold tabular-nums" aria-live="polite">
+      <span className="min-w-7 text-center font-bold text-charcoal tabular-nums" aria-live="polite">
         <span className="sr-only">{name} quantity </span>
         {quantity}
       </span>

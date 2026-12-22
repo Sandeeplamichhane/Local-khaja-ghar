@@ -11,8 +11,8 @@ import { photos } from "./photos";
  *  Add a dish       copy a block, then change the id, name and category
  *  Remove a dish    delete its block
  *
- * A dish without a price shows "Price available on enquiry" and cannot be
- * ordered online. A category with no published dishes is hidden.
+ * A dish without a price can still be ordered; the WhatsApp message asks for
+ * the price. A category with no published dishes is hidden.
  *
  * Never add alcohol or tobacco here: everything in this file can be ordered.
  */

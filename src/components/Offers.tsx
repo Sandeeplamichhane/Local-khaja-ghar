@@ -1,7 +1,7 @@
 import type { Offer } from "@/types/menu";
-import { cn } from "@/lib/utils";
-import { offerUrl } from "@/lib/whatsapp";
+import { cn, offerItemId } from "@/lib/utils";
 import { FoodImage } from "./FoodImage";
+import { OrderControl } from "./OrderControl";
 
 const formatDay = (day: string) =>
   new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "UTC" }).format(
@@ -12,7 +12,7 @@ const formatDay = (day: string) =>
 export function Offers({ offers }: { offers: Offer[] }) {
   if (offers.length === 0) return null;
   return (
-    <section aria-label="Offers" className="bg-ember text-white">
+    <section aria-label="Offers" className="bg-forest text-cream">
       <ul className="shell no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto py-5 md:py-8">
         {offers.map((offer) => (
           <li
@@ -25,7 +25,7 @@ export function Offers({ offers }: { offers: Offer[] }) {
             {offer.photo && (
               <FoodImage
                 photo={{ src: offer.photo, alt: offer.title }}
-                sizes="(min-width: 768px) 16rem, 8rem"
+                sizes="(min-width: 768px) 13rem, 8rem"
                 className="size-32 shrink-0 rounded-md md:size-52"
               />
             )}
@@ -34,15 +34,12 @@ export function Offers({ offers }: { offers: Offer[] }) {
               {offer.details && (
                 <p className="mt-1.5 break-words whitespace-pre-line md:text-lg">{offer.details}</p>
               )}
-              {offer.until && <p className="mt-1 text-sm font-bold">Until {formatDay(offer.until)}</p>}
-              <a
-                href={offerUrl(offer.title)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex min-h-11 items-center rounded-md bg-white px-5 font-bold text-ember-deep hover:bg-cream"
-              >
-                Get this offer
-              </a>
+              {offer.until && (
+                <p className="mt-1 text-sm font-bold text-amber">Until {formatDay(offer.until)}</p>
+              )}
+              <div className="mt-3">
+                <OrderControl item={{ id: offerItemId(offer), name: offer.title, available: true }} />
+              </div>
             </div>
           </li>
         ))}

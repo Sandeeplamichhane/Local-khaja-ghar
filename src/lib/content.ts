@@ -1,8 +1,9 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { menu } from "@/data/menu";
-import type { MenuItem, SiteContent } from "@/types/menu";
+import type { MenuItem, Offer, SiteContent } from "@/types/menu";
 import { readContent } from "./storage";
+import { offerItemId } from "./utils";
 
 export const CONTENT_TAG = "site-content";
 
@@ -27,6 +28,19 @@ export function liveMenu(content: SiteContent): MenuItem[] {
         photo: change.photo ? { src: change.photo, alt: item.name } : item.photo,
       };
     });
+}
+
+/** Offers go into the same cart as dishes. */
+export function offerItems(offers: Offer[]): MenuItem[] {
+  return offers.map((offer) => ({
+    id: offerItemId(offer),
+    name: offer.title,
+    category: "offers",
+    photo: offer.photo ? { src: offer.photo, alt: offer.title } : undefined,
+    price: null,
+    available: true,
+    status: "published",
+  }));
 }
 
 export function currentOffers(content: SiteContent) {

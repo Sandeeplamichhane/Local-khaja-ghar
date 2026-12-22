@@ -36,8 +36,8 @@ The list of dishes is in `src/data/menu.ts`. Prices, stock and photos saved in
 | Add a dish | Copy a block; change `id`, `name` and `category` |
 | Remove a dish | Delete its block |
 
-A dish with no price shows "Price available on enquiry" and cannot be added to
-the cart. Do not add alcohol or tobacco: everything in this file can be ordered.
+A dish with no price can still be ordered: the WhatsApp message asks for the
+price. Do not add alcohol or tobacco: everything in this file can be ordered.
 
 ## Change photos
 
