@@ -31,11 +31,11 @@ export const photos = {
   },
   // The restaurant's own photo
   chatpat: {
-    src: "/photos/chatpat.jpg",
+    src: "/photos/chatpat-plate.jpg",
     alt: "Chatpat: spiced puffed rice with noodles, peanuts, onion and coriander",
   },
   restaurantSeats: {
-    src: "/photos/restaurant-1.jpg",
+    src: "/photos/window-table.jpg",
     alt: "Wooden tables and cushioned seats at Local Khaja Ghar",
   },
   // Kabita Darlami
