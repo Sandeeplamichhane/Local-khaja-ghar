@@ -1,5 +1,7 @@
 "use client";
 
+const ADMIN_PHOTO = /^https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\/photos\/.+\.jpg$/;
+
 /**
  * Unsplash resizes and compresses its own photos, so each phone downloads only
  * the size it needs. Photos in /public are served exactly as they are saved.
@@ -13,6 +15,8 @@ export default function imageLoader({
   width: number;
   quality?: number;
 }) {
+  // Photos posted in /admin are saved in two sizes.
+  if (ADMIN_PHOTO.test(src)) return width <= 640 ? src.replace(/\.jpg$/, "-s.jpg") : src;
   if (!src.startsWith("https://images.unsplash.com/")) return src;
   const url = new URL(src);
   url.searchParams.set("auto", "format");

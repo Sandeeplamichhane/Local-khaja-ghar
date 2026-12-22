@@ -1,29 +1,27 @@
 import { photos } from "@/data/photos";
-import { cn } from "@/lib/utils";
+import type { GalleryPhoto } from "@/types/menu";
 import { FoodImage } from "./FoodImage";
 
-const shots = [
-  { photo: photos.galleryTable, className: "col-span-2 aspect-[3/2] md:col-span-4 md:aspect-auto" },
-  { photo: photos.galleryTea, className: "aspect-[3/4] md:col-span-2 md:aspect-auto" },
-  { photo: photos.galleryFolded, className: "aspect-[3/4] md:col-span-2 md:aspect-auto" },
-  { photo: photos.galleryStreet, className: "col-span-2 aspect-[3/2] md:col-span-4 md:aspect-auto" },
-];
+const starters = [photos.galleryTable, photos.galleryTea, photos.galleryFolded, photos.galleryStreet];
 
-export function Gallery() {
+/** The owner's photos come first; starter photos only fill the empty places. */
+export function Gallery({ own }: { own: GalleryPhoto[] }) {
+  const mine = own.map(({ photo }) => ({ src: photo, alt: "Local Khaja Ghar" }));
+  const shots = [...mine, ...starters.slice(0, Math.max(0, 4 - mine.length))];
+
   return (
-    <section id="gallery" aria-labelledby="gallery-heading" className="pb-16 md:pb-28">
+    <section id="gallery" aria-labelledby="gallery-heading" className="pb-12 md:pb-20">
       <div className="shell">
-        <h2 id="gallery-heading" className="text-4xl text-forest md:text-6xl">
+        <h2 id="gallery-heading" className="text-[1.75rem] text-forest md:text-4xl">
           Gallery
         </h2>
-        <div className="mt-8 grid grid-cols-2 gap-3 md:mt-12 md:auto-rows-[26rem] md:grid-cols-6 md:gap-5">
-          {shots.map(({ photo, className }) => (
+        <div className="mt-4 grid grid-cols-2 gap-2 md:mt-6 md:grid-cols-4 md:gap-4">
+          {shots.map((photo) => (
             <FoodImage
               key={photo.src}
               photo={photo}
-              sizes="(min-width: 768px) 60vw, 100vw"
-              className={cn("reveal group rounded-md", className)}
-              imageClassName="transition-transform duration-1000 ease-out-soft group-hover:scale-[1.04]"
+              sizes="(min-width: 768px) 25vw, 50vw"
+              className="aspect-square rounded-md"
             />
           ))}
         </div>

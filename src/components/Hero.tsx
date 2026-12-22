@@ -1,44 +1,38 @@
-import { MessageCircle } from "lucide-react";
-import Link from "next/link";
 import { photos } from "@/data/photos";
 import { generalOrderUrl } from "@/lib/whatsapp";
 import { FoodImage } from "./FoodImage";
-import { Tapari } from "./Tapari";
 
 export function Hero() {
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-4.75rem)] items-end overflow-hidden bg-forest-deep text-cream md:min-h-svh">
+    <section className="relative isolate flex min-h-[62svh] items-end overflow-hidden bg-forest-deep text-cream md:min-h-[66svh]">
       <FoodImage
         photo={photos.hero}
         preload
-        sizes="(min-width: 768px) 100vw, 190vw"
-        className="!absolute inset-x-0 top-0 -z-20 h-[64%] md:h-full"
-        imageClassName="!object-[88%_50%] md:!object-[50%_60%]"
+        sizes="(min-width: 768px) 100vw, 160vw"
+        className="!absolute inset-x-0 top-0 -z-20 h-[70%] md:h-full"
+        imageClassName="!object-[100%_60%] md:!object-[50%_62%]"
       />
-      <div className="absolute inset-x-0 top-0 -z-10 h-[64%] bg-[linear-gradient(to_top,var(--color-forest-deep)_1%,transparent_55%),linear-gradient(to_bottom,rgb(14_38_27/0.75),transparent_24%)] md:h-full md:bg-[linear-gradient(to_right,rgb(14_38_27/0.93)_8%,rgb(14_38_27/0.74)_48%,transparent_76%),linear-gradient(to_bottom,rgb(14_38_27/0.7),transparent_22%)]" />
-      <Tapari className="turn absolute -bottom-44 -left-44 -z-10 w-[30rem] text-amber/25 md:-bottom-72 md:-left-60 md:w-[56rem]" />
-
-      <div className="shell pt-24 pb-9 md:pb-20">
-        <h1 className="text-[clamp(1.6rem,8.6vw,3.4rem)] leading-[1.04] whitespace-nowrap uppercase md:text-[clamp(3.2rem,5.5vw,6rem)] md:leading-[1.02]">
+      <div className="absolute inset-x-0 top-0 -z-10 h-[70%] bg-[linear-gradient(to_top,var(--color-forest-deep)_1%,rgb(14_38_27/0.6)_34%,transparent_62%),linear-gradient(to_bottom,rgb(14_38_27/0.75),transparent_26%)] md:h-full md:bg-[linear-gradient(to_right,rgb(14_38_27/0.93)_8%,rgb(14_38_27/0.72)_44%,transparent_74%),linear-gradient(to_bottom,rgb(14_38_27/0.7),transparent_24%)]" />
+      <div className="shell pt-24 pb-6 md:pb-14">
+        <h1 className="text-[clamp(1.6rem,8.6vw,3.2rem)] leading-[1.04] whitespace-nowrap uppercase md:text-[clamp(3rem,4.9vw,5rem)]">
           <span className="block">Good food.</span>
           <span className="block">Great taste.</span>
           <span className="block">Great moments.</span>
         </h1>
-        <p className="mt-5 max-w-md text-lg leading-relaxed text-cream/90 md:mt-7 md:text-xl">
+        <p className="mt-3 max-w-md text-cream/90 md:mt-5 md:text-lg">
           Your local destination for delicious khaja, satisfying meals and unforgettable flavours
           in Pokhara.
         </p>
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row md:mt-9">
-          <Link href="/menu" className="btn btn-ember uppercase">
+        <div className="mt-5 flex gap-2.5 md:mt-7">
+          <a href="#menu" className="btn btn-ember flex-1 px-3! text-sm uppercase sm:flex-none sm:px-7! sm:text-base">
             Explore our menu
-          </Link>
+          </a>
           <a
             href={generalOrderUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-glass uppercase"
+            className="btn btn-glass hidden uppercase md:inline-flex"
           >
-            <MessageCircle size={20} aria-hidden />
             Order on WhatsApp
           </a>
         </div>

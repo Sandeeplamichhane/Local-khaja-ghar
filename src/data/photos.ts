@@ -86,11 +86,6 @@ export const photos = {
     alt: "Ice dropping into a cold drink",
     position: "50% 78%",
   },
-  // Zoshua Colah
-  about: {
-    src: unsplash("1743674453123-93356ade2891"),
-    alt: "A plate of rice with dal, vegetables, greens and papad",
-  },
   // Jhigu Bhoye
   galleryTable: {
     src: unsplash("1738291422837-85761f82a10e"),

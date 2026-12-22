@@ -2,12 +2,12 @@ import type { Category, MenuItem } from "@/types/menu";
 import { photos } from "./photos";
 
 /**
- * THE MENU: everything customers see comes from this file.
+ * THE MENU: the list of dishes. Prices, sold-out dishes and photos can also be
+ * changed from /admin; what is saved there wins over this file.
  *
  *  Set a price      price: null   ->  price: 150
  *  Sold out         available: false
  *  Hide a dish      status: "draft"
- *  Show on home     popular: true
  *  Add a dish       copy a block, then change the id, name and category
  *  Remove a dish    delete its block
  *
@@ -38,7 +38,6 @@ export const menu: MenuItem[] = [
     price: null,
     available: true,
     status: "published",
-    popular: true,
   },
   {
     id: "khutta",
@@ -93,7 +92,6 @@ export const menu: MenuItem[] = [
     price: null,
     available: true,
     status: "published",
-    popular: true,
   },
   {
     id: "fried-momo",
@@ -114,7 +112,6 @@ export const menu: MenuItem[] = [
     price: null,
     available: true,
     status: "published",
-    popular: true,
   },
 
   // Fast food
@@ -149,7 +146,6 @@ export const menu: MenuItem[] = [
     price: null,
     available: true,
     status: "published",
-    popular: true,
   },
 
   // Beverages (non-alcoholic only)
@@ -184,9 +180,3 @@ export const menu: MenuItem[] = [
     status: "published",
   },
 ];
-
-export const publishedMenu = menu.filter((item) => item.status === "published");
-
-export const visibleCategories = categories.filter((category) =>
-  publishedMenu.some((item) => item.category === category.id),
-);

@@ -43,6 +43,10 @@ export function orderMessage(lines: CartLine[], customer: Customer) {
   ].join("\n");
 }
 
+export function offerUrl(offer: string) {
+  return whatsappUrl(`Hello ${site.name}!\n\nI would like this offer: ${offer}`);
+}
+
 /** Accepts Nepali mobiles (with or without +977) and foreign numbers with +. */
 export function isValidPhone(input: string) {
   const phone = input

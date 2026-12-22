@@ -24,6 +24,31 @@ export interface MenuItem {
   available: boolean;
   /** "draft" hides the dish from the website completely. */
   status: "published" | "draft";
-  /** true shows the dish on the home page. */
-  popular?: boolean;
+}
+
+/** Everything the owner posts from /admin. */
+export interface DishChange {
+  price: number | null;
+  available: boolean;
+  photo?: string;
+}
+
+export interface Offer {
+  id: string;
+  title: string;
+  details: string;
+  /** Last day of the offer, YYYY-MM-DD. */
+  until?: string;
+  photo?: string;
+}
+
+export interface GalleryPhoto {
+  id: string;
+  photo: string;
+}
+
+export interface SiteContent {
+  dishes: Record<string, DishChange>;
+  offers: Offer[];
+  gallery: GalleryPhoto[];
 }

@@ -1,10 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Footer } from "@/components/Footer";
-import { MobileOrderBar } from "@/components/MobileOrderBar";
-import { Navbar } from "@/components/Navbar";
-import { OrderProvider } from "@/components/OrderProvider";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { site, siteUrl } from "@/data/site";
 import "./globals.css";
 
@@ -56,30 +51,14 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
       data-scroll-behavior="smooth"
       className={`${youngSerif.variable} ${manrope.variable}`}
     >
-      <body className="flex min-h-dvh flex-col pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0">
-        <a
-          href="#content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-3 focus:text-forest"
-        >
-          Skip to content
-        </a>
-        <OrderProvider>
-          <Navbar />
-          <main id="content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <MobileOrderBar />
-          <WhatsAppButton />
-        </OrderProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

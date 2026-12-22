@@ -8,7 +8,7 @@ import type { MenuItem } from "@/types/menu";
 import { QuantityStepper } from "./QuantityStepper";
 
 const style =
-  "inline-flex min-h-11 items-center gap-2 rounded-md px-4 text-sm font-bold transition-colors";
+  "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md px-3 md:px-4 text-sm font-bold transition-colors";
 
 /** Add to cart, change quantity, or ask for a price: whichever applies. */
 export function OrderControl({ item }: { item: MenuItem }) {
@@ -27,7 +27,7 @@ export function OrderControl({ item }: { item: MenuItem }) {
         className={`${style} border border-forest/45 text-forest hover:bg-forest hover:text-white`}
       >
         <MessageCircle size={16} aria-hidden />
-        Ask price
+        <span>Ask<span className="hidden md:inline"> price</span></span>
       </a>
     );
   }

@@ -36,7 +36,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
             <Tapari className="w-44 text-forest/45" />
             <p className="mt-6 font-display text-3xl text-forest">Your cart is empty</p>
             <p className="mt-2 text-ash">Add a dish from the menu to start your order.</p>
-            <Link href="/menu" onClick={onClose} className="btn btn-ember mt-7">
+            <Link href="/#menu" onClick={onClose} className="btn btn-ember mt-7">
               See the menu
             </Link>
           </div>

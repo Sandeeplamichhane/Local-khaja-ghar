@@ -5,7 +5,7 @@ export function QuantityStepper({ id, name, quantity }: { id: string; name: stri
   const button =
     "grid size-11 place-items-center rounded-[5px] text-forest transition-colors hover:bg-forest hover:text-white disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-forest";
   return (
-    <div className="inline-flex items-center rounded-md border border-forest/45 bg-white">
+    <div className="inline-flex shrink-0 items-center rounded-md border border-forest/45 bg-white">
       <button
         type="button"
         className={button}

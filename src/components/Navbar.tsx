@@ -2,7 +2,6 @@
 
 import { Menu, ShoppingBag, X } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navLinks, site } from "@/data/site";
 import { useCart } from "@/lib/cart";
@@ -11,7 +10,6 @@ import { useOrderPanels } from "./OrderProvider";
 import { LogoMark } from "./Tapari";
 
 export function Navbar() {
-  const pathname = usePathname();
   const { count } = useCart();
   const { openCart } = useOrderPanels();
   const [scrolled, setScrolled] = useState(false);
@@ -56,8 +54,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                aria-current={pathname === link.href ? "page" : undefined}
-                className="border-b-2 border-transparent py-2 font-semibold transition-colors hover:border-amber aria-[current]:border-amber"
+                                className="border-b-2 border-transparent py-2 font-semibold transition-colors hover:border-amber"
               >
                 {link.label}
               </Link>

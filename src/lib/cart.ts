@@ -1,5 +1,5 @@
 import { useMemo, useSyncExternalStore } from "react";
-import { publishedMenu } from "@/data/menu";
+import { useMenu } from "@/components/MenuProvider";
 import { isOrderable, type PricedItem } from "./utils";
 
 /**
@@ -71,9 +71,8 @@ function subscribe(listener: () => void) {
 
 export function setQuantity(id: string, quantity: number) {
   const next = { ...read() };
-  const item = publishedMenu.find((entry) => entry.id === id);
   if (quantity <= 0) delete next[id];
-  else if (item && isOrderable(item)) next[id] = Math.min(quantity, MAX_QUANTITY);
+  else next[id] = Math.min(quantity, MAX_QUANTITY);
   write(next);
 }
 
@@ -81,10 +80,12 @@ export function clearCart() {
   write({});
 }
 
+/** Only dishes that can be ordered right now ever come out of here. */
 export function useCart() {
+  const menu = useMenu();
   const stored = useSyncExternalStore(subscribe, read, () => EMPTY);
   return useMemo(() => {
-    const lines: CartLine[] = publishedMenu
+    const lines: CartLine[] = menu
       .filter(isOrderable)
       .filter((item) => stored[item.id] > 0)
       .map((item) => ({ item, quantity: stored[item.id] }));
@@ -93,5 +94,5 @@ export function useCart() {
       count: lines.reduce((sum, line) => sum + line.quantity, 0),
       total: lines.reduce((sum, line) => sum + line.quantity * line.item.price, 0),
     };
-  }, [stored]);
+  }, [menu, stored]);
 }

@@ -11,16 +11,28 @@ npm run dev      # http://localhost:3000
 npm run build    # production build
 ```
 
+## Admin page
+
+Open `/admin` on the website to post offers, change prices and photos, mark a
+dish as sold out and add gallery photos. Changes show on the site straight away.
+
+It needs two settings in Vercel:
+
+- `ADMIN_PASSWORD`: 10 characters or more. Changing it signs every device out.
+- A connected Blob store (`BLOB_READ_WRITE_TOKEN` is added automatically).
+
+Redeploy after changing a setting.
+
 ## Change the menu
 
-Everything is in `src/data/menu.ts`.
+The list of dishes is in `src/data/menu.ts`. Prices, stock and photos saved in
+`/admin` win over this file.
 
 | To do this | Change this |
 | --- | --- |
 | Set a price | `price: null` to `price: 150` |
 | Mark as sold out | `available: false` |
 | Hide a dish | `status: "draft"` |
-| Show on the home page | `popular: true` |
 | Add a dish | Copy a block; change `id`, `name` and `category` |
 | Remove a dish | Delete its block |
 

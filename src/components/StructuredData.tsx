@@ -10,7 +10,7 @@ export function StructuredData() {
     url: siteUrl,
     telephone: `+${site.whatsapp}`,
     servesCuisine: "Nepali",
-    hasMenu: `${siteUrl}/menu`,
+    hasMenu: `${siteUrl}/#menu`,
     address: {
       "@type": "PostalAddress",
       streetAddress: "Zero",
